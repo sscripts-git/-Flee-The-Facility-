@@ -1,273 +1,1453 @@
+--[[
+ .____                  ________ ___.    _____                           __                
+ |    |    __ _______   \_____  \\_ |___/ ____\_ __  ______ ____ _____ _/  |_  ___________ 
+ |    |   |  |  \__  \   /   |   \| __ \   __\  |  \/  ___// ___\\__  \\   __\/  _ \_  __ \
+ |    |___|  |  // __ \_/    |    \ \_\ \  | |  |  /\___ \\  \___ / __ \|  | (  <_> )  | \/
+ |_______ \____/(____  /\_______  /___  /__| |____//____  >\___  >____  /__|  \____/|__|   
+         \/          \/         \/    \/                \/     \/     \/                   
+          \_Welcome to LuaObfuscator.com   (Alpha 0.10.9) ~  Much Love, Ferib 
 
-local TARGET_GAME_ID = 893973440
+]]--
 
-if game.PlaceId ~= TARGET_GAME_ID then
-    return
+local v0 = string.char;
+local v1 = string.byte;
+local v2 = string.sub;
+local v3 = bit32 or bit;
+local v4 = (v3 and v3.bxor) or function(v24, v25)
+	v24, v25 = v24 % 4294967296, v25 % 4294967296;
+	local v26, v27 = 0, 1;
+	while (v24 > 0) or (v25 > 0) do
+		local v45, v46 = v24 % 2, v25 % 2;
+		if (v45 ~= v46) then
+			v26 = v26 + v27;
+		end
+		v24, v25, v27 = (v24 - v45) / 2, (v25 - v46) / 2, v27 * 2;
+	end
+	return v26;
+end;
+local v5 = table.concat;
+local v6 = table.insert;
+local function v7(v28, v29)
+	local v30 = {};
+	for v47 = 1, #v28 do
+		v6(v30, v0(v4(v1(v2(v28, v47, v47 + 1)), v1(v2(v29, 1 + (v47 % #v29), 1 + (v47 % #v29) + 1))) % 256));
+	end
+	return v5(v30);
 end
-
-local Players = game:GetService("Players")
-local StarterGui = game:GetService("StarterGui")
-
-local player = Players.LocalPlayer
-local playerGui = player:WaitForChild("PlayerGui")
-
-for _, name in ipairs({"FTFChristmas2026", "FTFLoading"}) do
-    local old = playerGui:FindFirstChild(name)
-    if old then
-        old:Destroy()
-    end
+local v8 = tonumber;
+local v9 = string.byte;
+local v10 = string.char;
+local v11 = string.sub;
+local v12 = string.gsub;
+local v13 = string.rep;
+local v14 = table.concat;
+local v15 = table.insert;
+local v16 = math.ldexp;
+local v17 = getfenv or function()
+	return _ENV;
+end;
+local v18 = setmetatable;
+local v19 = pcall;
+local v20 = select;
+local v21 = unpack or table.unpack;
+local v22 = tonumber;
+local function v23(v31, v32, ...)
+	local v33 = 2 - 1;
+	local v34;
+	v31 = v12(v11(v31, 5), v7("\207\12", "\137\225\34\129\168\82\154"), function(v48)
+		if (v9(v48, 2) == 81) then
+			v34 = v8(v11(v48, 1, 1));
+			return "";
+		else
+			local v100 = 0;
+			local v101;
+			while true do
+				if (v100 == 0) then
+					v101 = v10(v8(v48, 16));
+					if v34 then
+						local v125 = 0;
+						local v126;
+						while true do
+							if (v125 == 0) then
+								v126 = v13(v101, v34);
+								v34 = nil;
+								v125 = 1;
+							end
+							if (1 == v125) then
+								return v126;
+							end
+						end
+					else
+						return v101;
+					end
+					break;
+				end
+			end
+		end
+	end);
+	local function v35(v49, v50, v51)
+		if v51 then
+			local v102 = 0;
+			local v103;
+			while true do
+				if (v102 == 0) then
+					v103 = (v49 / (2 ^ (v50 - 1))) % (2 ^ (((v51 - 1) - (v50 - 1)) + 1));
+					return v103 - (v103 % 1);
+				end
+			end
+		else
+			local v104 = 0;
+			local v105;
+			while true do
+				if (v104 == 0) then
+					v105 = 2 ^ (v50 - 1);
+					return (((v49 % (v105 + v105)) >= v105) and 1) or 0;
+				end
+			end
+		end
+	end
+	local function v36()
+		local v52 = v9(v31, v33, v33);
+		v33 = v33 + 1;
+		return v52;
+	end
+	local function v37()
+		local v53 = 0;
+		local v54;
+		local v55;
+		while true do
+			if (v53 == 0) then
+				v54, v55 = v9(v31, v33, v33 + 2);
+				v33 = v33 + 2;
+				v53 = 1;
+			end
+			if (1 == v53) then
+				return (v55 * 256) + v54;
+			end
+		end
+	end
+	local function v38()
+		local v56 = 0;
+		local v57;
+		local v58;
+		local v59;
+		local v60;
+		while true do
+			if (v56 == 0) then
+				v57, v58, v59, v60 = v9(v31, v33, v33 + 3);
+				v33 = v33 + (11 - 7);
+				v56 = 1;
+			end
+			if (v56 == 1) then
+				return (v60 * 16777216) + (v59 * 65536) + (v58 * 256) + v57;
+			end
+		end
+	end
+	local function v39()
+		local v61 = 0;
+		local v62;
+		local v63;
+		local v64;
+		local v65;
+		local v66;
+		local v67;
+		while true do
+			if (v61 == 1) then
+				v64 = 1 - 0;
+				v65 = (v35(v63, 1, 20) * (2 ^ 32)) + v62;
+				v61 = 2;
+			end
+			if (v61 == 3) then
+				if (v66 == 0) then
+					if (v65 == 0) then
+						return v67 * 0;
+					else
+						local v127 = 0;
+						while true do
+							if (v127 == 0) then
+								v66 = 1;
+								v64 = 0;
+								break;
+							end
+						end
+					end
+				elseif (v66 == 2047) then
+					return ((v65 == 0) and (v67 * (1 / 0))) or (v67 * NaN);
+				end
+				return v16(v67, v66 - 1023) * (v64 + (v65 / (2 ^ 52)));
+			end
+			if (v61 == 0) then
+				v62 = v38();
+				v63 = v38();
+				v61 = 1;
+			end
+			if (2 == v61) then
+				v66 = v35(v63, 21, 31);
+				v67 = ((v35(v63, 32) == 1) and -1) or 1;
+				v61 = 3;
+			end
+		end
+	end
+	local function v40(v68)
+		local v69;
+		if not v68 then
+			local v106 = 0;
+			while true do
+				if (v106 == 0) then
+					v68 = v38();
+					if (v68 == 0) then
+						return "";
+					end
+					break;
+				end
+			end
+		end
+		v69 = v11(v31, v33, (v33 + v68) - 1);
+		v33 = v33 + v68;
+		local v70 = {};
+		for v84 = 1, #v69 do
+			v70[v84] = v10(v9(v11(v69, v84, v84)));
+		end
+		return v14(v70);
+	end
+	local v41 = v38;
+	local function v42(...)
+		return {...}, v20("#", ...);
+	end
+	local function v43()
+		local v71 = 0;
+		local v72;
+		local v73;
+		local v74;
+		local v75;
+		local v76;
+		local v77;
+		while true do
+			if (v71 == 1) then
+				v76 = v38();
+				v77 = {};
+				for v110 = 1, v76 do
+					local v111 = 0;
+					local v112;
+					local v113;
+					while true do
+						if (v111 == 0) then
+							v112 = v36();
+							v113 = nil;
+							v111 = 1;
+						end
+						if (v111 == 1) then
+							if (v112 == 1) then
+								v113 = v36() ~= 0;
+							elseif (v112 == 2) then
+								v113 = v39();
+							elseif (v112 == 3) then
+								v113 = v40();
+							end
+							v77[v110] = v113;
+							break;
+						end
+					end
+				end
+				v75[3] = v36();
+				v71 = 2;
+			end
+			if (v71 == 2) then
+				for v114 = 620 - (555 + 64), v38() do
+					local v115 = 0;
+					local v116;
+					while true do
+						if (v115 == 0) then
+							v116 = v36();
+							if (v35(v116, 1, 1) == 0) then
+								local v129 = v35(v116, 2, 3);
+								local v130 = v35(v116, 4, 6);
+								local v131 = {v37(),v37(),nil,nil};
+								if (v129 == 0) then
+									local v133 = 0;
+									while true do
+										if (0 == v133) then
+											v131[3] = v37();
+											v131[935 - (857 + 74)] = v37();
+											break;
+										end
+									end
+								elseif (v129 == 1) then
+									v131[3] = v38();
+								elseif (v129 == (570 - (367 + 201))) then
+									v131[3] = v38() - (2 ^ 16);
+								elseif (v129 == 3) then
+									local v144 = 0;
+									while true do
+										if (v144 == 0) then
+											v131[930 - (214 + 713)] = v38() - (2 ^ 16);
+											v131[2 + 2] = v37();
+											break;
+										end
+									end
+								end
+								if (v35(v130, 1, 1) == 1) then
+									v131[2] = v77[v131[2]];
+								end
+								if (v35(v130, 2, 2) == 1) then
+									v131[3] = v77[v131[3]];
+								end
+								if (v35(v130, 3, 3) == 1) then
+									v131[4] = v77[v131[4]];
+								end
+								v72[v114] = v131;
+							end
+							break;
+						end
+					end
+				end
+				for v117 = 1, v38() do
+					v73[v117 - 1] = v43();
+				end
+				return v75;
+			end
+			if (v71 == 0) then
+				v72 = {};
+				v73 = {};
+				v74 = {};
+				v75 = {v72,v73,nil,v74};
+				v71 = 1;
+			end
+		end
+	end
+	local function v44(v78, v79, v80)
+		local v81 = v78[1];
+		local v82 = v78[2];
+		local v83 = v78[3];
+		return function(...)
+			local v86 = v81;
+			local v87 = v82;
+			local v88 = v83;
+			local v89 = v42;
+			local v90 = 1;
+			local v91 = -1;
+			local v92 = {};
+			local v93 = {...};
+			local v94 = v20("#", ...) - 1;
+			local v95 = {};
+			local v96 = {};
+			for v107 = 0, v94 do
+				if (v107 >= v88) then
+					v92[v107 - v88] = v93[v107 + 1];
+				else
+					v96[v107] = v93[v107 + 1];
+				end
+			end
+			local v97 = (v94 - v88) + 1;
+			local v98;
+			local v99;
+			while true do
+				local v108 = 0;
+				while true do
+					if (v108 == 1) then
+						if (v99 <= 59) then
+							if (v99 <= 29) then
+								if (v99 <= 14) then
+									if (v99 <= 6) then
+										if (v99 <= 2) then
+											if (v99 <= 0) then
+												v96[v98[2]] = v44(v87[v98[3]], nil, v80);
+											elseif (v99 == 1) then
+												v96[v98[2]] = v98[3] + v96[v98[4]];
+											elseif not v96[v98[2]] then
+												v90 = v90 + 1;
+											else
+												v90 = v98[1 + 2];
+											end
+										elseif (v99 <= 4) then
+											if (v99 == 3) then
+												v96[v98[2]][v96[v98[3]]] = v98[4];
+											else
+												v96[v98[2]][v98[3]] = v96[v98[4]];
+											end
+										elseif (v99 > (882 - (282 + 595))) then
+											v90 = v98[3];
+										else
+											do
+												return v96[v98[2]]();
+											end
+										end
+									elseif (v99 <= 10) then
+										if (v99 <= 8) then
+											if (v99 == 7) then
+												v96[v98[2]] = v96[v98[1640 - (1523 + 114)]] - v96[v98[4 + 0]];
+											else
+												local v163 = 0;
+												local v164;
+												local v165;
+												local v166;
+												while true do
+													if (v163 == 0) then
+														v164 = v98[2];
+														v165 = {v96[v164](v21(v96, v164 + 1, v91))};
+														v163 = 1;
+													end
+													if (v163 == 1) then
+														v166 = 0;
+														for v446 = v164, v98[4] do
+															local v447 = 0;
+															while true do
+																if (v447 == 0) then
+																	v166 = v166 + 1;
+																	v96[v446] = v165[v166];
+																	break;
+																end
+															end
+														end
+														break;
+													end
+												end
+											end
+										elseif (v99 == (12 - 3)) then
+											v96[v98[2]] = v96[v98[1068 - (68 + 997)]] / v98[4];
+										else
+											local v168 = 0;
+											local v169;
+											local v170;
+											while true do
+												if (v168 == 0) then
+													v169 = v98[1273 - (226 + 1044)];
+													v170 = v96[v169];
+													v168 = 1;
+												end
+												if (1 == v168) then
+													for v448 = v169 + 1, v98[4] do
+														v170 = v170 .. v96[v448];
+													end
+													v96[v98[8 - 6]] = v170;
+													break;
+												end
+											end
+										end
+									elseif (v99 <= 12) then
+										if (v99 == 11) then
+											v96[v98[2]][v96[v98[3]]] = v98[4];
+										else
+											v96[v98[2]] = v96[v98[3]] + v96[v98[4]];
+										end
+									elseif (v99 == 13) then
+										v96[v98[2]] = {};
+									else
+										v96[v98[2]][v98[3]] = v96[v98[4]];
+									end
+								elseif (v99 <= 21) then
+									if (v99 <= 17) then
+										if (v99 <= (132 - (32 + 85))) then
+											if (v98[2] == v96[v98[4]]) then
+												v90 = v90 + 1;
+											else
+												v90 = v98[3];
+											end
+										elseif (v99 > (16 + 0)) then
+											v96[v98[1 + 1]] = v80[v98[3]];
+										else
+											v90 = v98[3];
+										end
+									elseif (v99 <= 19) then
+										if (v99 > (975 - (892 + 65))) then
+											local v181 = 0;
+											local v182;
+											while true do
+												if (0 == v181) then
+													v182 = v98[2];
+													v96[v182](v21(v96, v182 + 1, v91));
+													break;
+												end
+											end
+										else
+											local v183 = v98[2];
+											v96[v183] = v96[v183](v21(v96, v183 + 1, v98[3]));
+										end
+									elseif (v99 == 20) then
+										local v185 = v98[2];
+										local v186 = {};
+										for v354 = 1, #v95 do
+											local v355 = 0;
+											local v356;
+											while true do
+												if (v355 == 0) then
+													v356 = v95[v354];
+													for v505 = 0, #v356 do
+														local v506 = 0;
+														local v507;
+														local v508;
+														local v509;
+														while true do
+															if (0 == v506) then
+																v507 = v356[v505];
+																v508 = v507[1];
+																v506 = 1;
+															end
+															if (v506 == 1) then
+																v509 = v507[2];
+																if ((v508 == v96) and (v509 >= v185)) then
+																	local v547 = 0;
+																	while true do
+																		if (v547 == 0) then
+																			v186[v509] = v508[v509];
+																			v507[1] = v186;
+																			break;
+																		end
+																	end
+																end
+																break;
+															end
+														end
+													end
+													break;
+												end
+											end
+										end
+									else
+										local v187 = v98[2];
+										local v188 = v98[4];
+										local v189 = v187 + 2;
+										local v190 = {v96[v187](v96[v187 + 1], v96[v189])};
+										for v357 = 2 - 1, v188 do
+											v96[v189 + v357] = v190[v357];
+										end
+										local v191 = v190[1];
+										if v191 then
+											v96[v189] = v191;
+											v90 = v98[3];
+										else
+											v90 = v90 + 1;
+										end
+									end
+								elseif (v99 <= 25) then
+									if (v99 <= 23) then
+										if (v99 == 22) then
+											do
+												return v96[v98[3 - 1]];
+											end
+										else
+											local v192 = v98[3];
+											local v193 = v96[v192];
+											for v360 = v192 + 1, v98[4] do
+												v193 = v193 .. v96[v360];
+											end
+											v96[v98[2]] = v193;
+										end
+									elseif (v99 == 24) then
+										local v195 = v98[2];
+										local v196 = v98[4];
+										local v197 = v195 + (3 - 1);
+										local v198 = {v96[v195](v96[v195 + (351 - (87 + 263))], v96[v197])};
+										for v361 = 1, v196 do
+											v96[v197 + v361] = v198[v361];
+										end
+										local v199 = v198[1];
+										if v199 then
+											v96[v197] = v199;
+											v90 = v98[3];
+										else
+											v90 = v90 + 1;
+										end
+									else
+										local v200 = 0;
+										local v201;
+										while true do
+											if (v200 == 0) then
+												v201 = v98[2];
+												do
+													return v21(v96, v201, v91);
+												end
+												break;
+											end
+										end
+									end
+								elseif (v99 <= 27) then
+									if (v99 == 26) then
+										local v202 = 0;
+										local v203;
+										while true do
+											if (v202 == 0) then
+												v203 = v98[2];
+												v96[v203](v96[v203 + 1]);
+												break;
+											end
+										end
+									else
+										v96[v98[2]] = v79[v98[3]];
+									end
+								elseif (v99 == 28) then
+									v96[v98[2]] = v96[v98[3]] * v98[4];
+								else
+									local v207 = 0;
+									local v208;
+									local v209;
+									while true do
+										if (v207 == 1) then
+											v96[v208 + 1] = v209;
+											v96[v208] = v209[v98[4]];
+											break;
+										end
+										if (0 == v207) then
+											v208 = v98[2];
+											v209 = v96[v98[3]];
+											v207 = 1;
+										end
+									end
+								end
+							elseif (v99 <= 44) then
+								if (v99 <= 36) then
+									if (v99 <= 32) then
+										if (v99 <= 30) then
+											if (v98[2] < v96[v98[4]]) then
+												v90 = v98[3];
+											else
+												v90 = v90 + 1;
+											end
+										elseif (v99 > 31) then
+											v96[v98[182 - (67 + 113)]]();
+										else
+											v96[v98[2]] = v44(v87[v98[3]], nil, v80);
+										end
+									elseif (v99 <= 34) then
+										if (v99 == (25 + 8)) then
+											local v212 = v98[2];
+											local v213, v214 = v89(v96[v212](v96[v212 + 1]));
+											v91 = (v214 + v212) - 1;
+											local v215 = 0;
+											for v364 = v212, v91 do
+												local v365 = 0;
+												while true do
+													if (0 == v365) then
+														v215 = v215 + 1;
+														v96[v364] = v213[v215];
+														break;
+													end
+												end
+											end
+										else
+											v96[v98[2]] = v98[3];
+										end
+									elseif (v99 == 35) then
+										local v218 = v98[2];
+										do
+											return v96[v218](v21(v96, v218 + 1, v98[3]));
+										end
+									else
+										v96[v98[2]] = #v96[v98[3]];
+									end
+								elseif (v99 <= 40) then
+									if (v99 <= (93 - 55)) then
+										if (v99 == 37) then
+											local v220 = v98[2];
+											local v221 = v96[v220];
+											local v222 = v96[v220 + 2];
+											if (v222 > 0) then
+												if (v221 > v96[v220 + 1]) then
+													v90 = v98[3];
+												else
+													v96[v220 + 3] = v221;
+												end
+											elseif (v221 < v96[v220 + 1]) then
+												v90 = v98[3 + 0];
+											else
+												v96[v220 + (11 - 8)] = v221;
+											end
+										else
+											local v223 = v98[2];
+											local v224, v225 = v89(v96[v223](v21(v96, v223 + 1, v91)));
+											v91 = (v225 + v223) - 1;
+											local v226 = 0;
+											for v366 = v223, v91 do
+												v226 = v226 + 1;
+												v96[v366] = v224[v226];
+											end
+										end
+									elseif (v99 == 39) then
+										v96[v98[2]] = v96[v98[955 - (802 + 150)]] % v96[v98[4]];
+									elseif v96[v98[5 - 3]] then
+										v90 = v90 + 1;
+									else
+										v90 = v98[3];
+									end
+								elseif (v99 <= 42) then
+									if (v99 > 41) then
+										local v228 = 0;
+										local v229;
+										while true do
+											if (v228 == 0) then
+												v229 = v98[2];
+												v96[v229](v96[v229 + 1]);
+												break;
+											end
+										end
+									else
+										v96[v98[2]] = v96[v98[3]] % v98[4];
+									end
+								elseif (v99 == 43) then
+									if (v96[v98[3 - 1]] < v96[v98[4]]) then
+										v90 = v90 + 1;
+									else
+										v90 = v98[3];
+									end
+								else
+									local v231 = 0;
+									local v232;
+									local v233;
+									local v234;
+									local v235;
+									while true do
+										if (v231 == 1) then
+											v91 = (v234 + v232) - 1;
+											v235 = 0;
+											v231 = 2;
+										end
+										if (v231 == 0) then
+											v232 = v98[2];
+											v233, v234 = v89(v96[v232](v21(v96, v232 + 1, v91)));
+											v231 = 1;
+										end
+										if (2 == v231) then
+											for v456 = v232, v91 do
+												v235 = v235 + 1;
+												v96[v456] = v233[v235];
+											end
+											break;
+										end
+									end
+								end
+							elseif (v99 <= 51) then
+								if (v99 <= 47) then
+									if (v99 <= 45) then
+										local v146 = 0;
+										local v147;
+										while true do
+											if (v146 == 0) then
+												v147 = v98[2];
+												v96[v147] = v96[v147](v21(v96, v147 + 1, v91));
+												break;
+											end
+										end
+									elseif (v99 > 46) then
+										v96[v98[2]] = v96[v98[3]] - v96[v98[4]];
+									else
+										local v237 = 0;
+										local v238;
+										local v239;
+										while true do
+											if (1 == v237) then
+												for v459 = 1 + 0, #v95 do
+													local v460 = 0;
+													local v461;
+													while true do
+														if (v460 == 0) then
+															v461 = v95[v459];
+															for v541 = 0, #v461 do
+																local v542 = v461[v541];
+																local v543 = v542[1];
+																local v544 = v542[999 - (915 + 82)];
+																if ((v543 == v96) and (v544 >= v238)) then
+																	v239[v544] = v543[v544];
+																	v542[1] = v239;
+																end
+															end
+															break;
+														end
+													end
+												end
+												break;
+											end
+											if (0 == v237) then
+												v238 = v98[2];
+												v239 = {};
+												v237 = 1;
+											end
+										end
+									end
+								elseif (v99 <= 49) then
+									if (v99 == 48) then
+										local v240 = 0;
+										local v241;
+										while true do
+											if (v240 == 0) then
+												v241 = v98[2];
+												v96[v241](v21(v96, v241 + 1, v98[3]));
+												break;
+											end
+										end
+									else
+										v96[v98[2]] = v96[v98[3]] % v98[4];
+									end
+								elseif (v99 > 50) then
+									local v243 = v98[5 - 3];
+									v96[v243] = v96[v243]();
+								else
+									local v245 = v98[2];
+									v96[v245] = v96[v245](v96[v245 + 1]);
+								end
+							elseif (v99 <= 55) then
+								if (v99 <= 53) then
+									if (v99 > 52) then
+										v96[v98[2]] = v80[v98[3]];
+									else
+										do
+											return v96[v98[2]]();
+										end
+									end
+								elseif (v99 > 54) then
+									local v249 = 0;
+									local v250;
+									while true do
+										if (v249 == 0) then
+											v250 = v98[2];
+											v96[v250](v21(v96, v250 + 1, v91));
+											break;
+										end
+									end
+								else
+									local v251 = v98[2];
+									local v252 = v96[v251];
+									local v253 = v96[v251 + 2];
+									if (v253 > 0) then
+										if (v252 > v96[v251 + 1 + 0]) then
+											v90 = v98[3];
+										else
+											v96[v251 + 3] = v252;
+										end
+									elseif (v252 < v96[v251 + 1]) then
+										v90 = v98[3];
+									else
+										v96[v251 + (3 - 0)] = v252;
+									end
+								end
+							elseif (v99 <= 57) then
+								if (v99 == 56) then
+									if (v98[2] < v96[v98[4]]) then
+										v90 = v90 + (1188 - (1069 + 118));
+									else
+										v90 = v98[3];
+									end
+								else
+									v96[v98[2]] = v96[v98[6 - 3]] / v98[4];
+								end
+							elseif (v99 == (126 - 68)) then
+								v96[v98[2]] = v98[3] ~= 0;
+							else
+								v96[v98[2]] = #v96[v98[3]];
+							end
+						elseif (v99 <= (16 + 73)) then
+							if (v99 <= 74) then
+								if (v99 <= 66) then
+									if (v99 <= 62) then
+										if (v99 <= 60) then
+											local v148 = v98[2];
+											local v149 = v96[v148 + 2];
+											local v150 = v96[v148] + v149;
+											v96[v148] = v150;
+											if (v149 > 0) then
+												if (v150 <= v96[v148 + (1 - 0)]) then
+													local v390 = 0;
+													while true do
+														if (v390 == 0) then
+															v90 = v98[3 + 0];
+															v96[v148 + 3] = v150;
+															break;
+														end
+													end
+												end
+											elseif (v150 >= v96[v148 + 1]) then
+												local v391 = 0;
+												while true do
+													if (0 == v391) then
+														v90 = v98[3];
+														v96[v148 + 3] = v150;
+														break;
+													end
+												end
+											end
+										elseif (v99 > (852 - (368 + 423))) then
+											local v257 = 0;
+											local v258;
+											local v259;
+											local v260;
+											local v261;
+											while true do
+												if (v257 == 2) then
+													for v466 = v258, v91 do
+														local v467 = 0;
+														while true do
+															if (0 == v467) then
+																v261 = v261 + 1;
+																v96[v466] = v259[v261];
+																break;
+															end
+														end
+													end
+													break;
+												end
+												if (v257 == 0) then
+													v258 = v98[2];
+													v259, v260 = v89(v96[v258](v21(v96, v258 + (3 - 2), v98[3])));
+													v257 = 1;
+												end
+												if (v257 == 1) then
+													v91 = (v260 + v258) - 1;
+													v261 = 18 - (10 + 8);
+													v257 = 2;
+												end
+											end
+										else
+											local v262 = 0;
+											local v263;
+											while true do
+												if (v262 == 0) then
+													v263 = v98[2];
+													v96[v263] = v96[v263]();
+													break;
+												end
+											end
+										end
+									elseif (v99 <= 64) then
+										if (v99 == 63) then
+											if (v96[v98[2]] < v96[v98[4]]) then
+												v90 = v90 + 1;
+											else
+												v90 = v98[3];
+											end
+										else
+											v96[v98[2]][v96[v98[3]]] = v96[v98[4]];
+										end
+									elseif (v99 > 65) then
+										v96[v98[2]] = v96[v98[3]] % v96[v98[4]];
+									else
+										v96[v98[2]] = v98[3];
+									end
+								elseif (v99 <= 70) then
+									if (v99 <= 68) then
+										if (v99 == 67) then
+											v96[v98[2]] = v96[v98[3]] * v98[4];
+										else
+											v96[v98[2]] = v96[v98[3]];
+										end
+									elseif (v99 > 69) then
+										if (v96[v98[2]] ~= v96[v98[4]]) then
+											v90 = v90 + (3 - 2);
+										else
+											v90 = v98[445 - (416 + 26)];
+										end
+									else
+										local v272 = 0;
+										local v273;
+										local v274;
+										local v275;
+										while true do
+											if (v272 == 1) then
+												v275 = {};
+												v274 = v18({}, {[v7("\195\235\128\139\182\53\228", "\80\156\180\233\229\210")]=function(v468, v469)
+													local v470 = 0;
+													local v471;
+													while true do
+														if (v470 == 0) then
+															v471 = v275[v469];
+															return v471[1][v471[2]];
+														end
+													end
+												end,[v7("\119\113\51\0\28\65\64\57\0\19", "\107\40\46\93\101")]=function(v472, v473, v474)
+													local v475 = 0;
+													local v476;
+													while true do
+														if (0 == v475) then
+															v476 = v275[v473];
+															v476[1][v476[2]] = v474;
+															break;
+														end
+													end
+												end});
+												v272 = 2;
+											end
+											if (0 == v272) then
+												v273 = v87[v98[3]];
+												v274 = nil;
+												v272 = 1;
+											end
+											if (v272 == 2) then
+												for v477 = 1, v98[4] do
+													v90 = v90 + 1;
+													local v478 = v86[v90];
+													if (v478[1] == 114) then
+														v275[v477 - 1] = {v96,v478[9 - 6]};
+													else
+														v275[v477 - 1] = {v79,v478[2 + 1]};
+													end
+													v95[#v95 + 1] = v275;
+												end
+												v96[v98[2]] = v44(v273, v274, v80);
+												break;
+											end
+										end
+									end
+								elseif (v99 <= 72) then
+									if (v99 == 71) then
+										local v276 = v98[2];
+										v96[v276](v21(v96, v276 + 1, v98[3]));
+									else
+										v96[v98[2]] = v96[v98[3]][v96[v98[4]]];
+									end
+								elseif (v99 == 73) then
+									if (v96[v98[2]] == v98[4]) then
+										v90 = v90 + 1;
+									else
+										v90 = v98[3];
+									end
+								else
+									v96[v98[2]] = {};
+								end
+							elseif (v99 <= 81) then
+								if (v99 <= 77) then
+									if (v99 <= (132 - 57)) then
+										local v152 = 0;
+										local v153;
+										local v154;
+										local v155;
+										while true do
+											if (v152 == 0) then
+												v153 = v98[2];
+												v154 = {v96[v153](v96[v153 + 1])};
+												v152 = 1;
+											end
+											if (1 == v152) then
+												v155 = 0;
+												for v395 = v153, v98[4] do
+													v155 = v155 + 1;
+													v96[v395] = v154[v155];
+												end
+												break;
+											end
+										end
+									elseif (v99 > 76) then
+										v96[v98[2]] = v96[v98[441 - (145 + 293)]] + v96[v98[4]];
+									else
+										local v281 = 0;
+										local v282;
+										local v283;
+										local v284;
+										local v285;
+										while true do
+											if (v281 == 2) then
+												for v480 = v282, v91 do
+													local v481 = 0;
+													while true do
+														if (v481 == 0) then
+															v285 = v285 + 1;
+															v96[v480] = v283[v285];
+															break;
+														end
+													end
+												end
+												break;
+											end
+											if (0 == v281) then
+												v282 = v98[2];
+												v283, v284 = v89(v96[v282](v21(v96, v282 + 1, v98[3])));
+												v281 = 1;
+											end
+											if (v281 == 1) then
+												v91 = (v284 + v282) - 1;
+												v285 = 0;
+												v281 = 2;
+											end
+										end
+									end
+								elseif (v99 <= 79) then
+									if (v99 == 78) then
+										v96[v98[2]] = v96[v98[433 - (44 + 386)]][v98[4]];
+									else
+										local v288 = 0;
+										local v289;
+										while true do
+											if (v288 == 0) then
+												v289 = v98[2];
+												do
+													return v21(v96, v289, v289 + v98[3]);
+												end
+												break;
+											end
+										end
+									end
+								elseif (v99 == 80) then
+									local v290 = 0;
+									while true do
+										if (v290 == 0) then
+											v96[v98[2]] = v98[3] ~= (1486 - (998 + 488));
+											v90 = v90 + 1 + 0;
+											break;
+										end
+									end
+								else
+									for v372 = v98[2], v98[3] do
+										v96[v372] = nil;
+									end
+								end
+							elseif (v99 <= 85) then
+								if (v99 <= 83) then
+									if (v99 > (68 + 14)) then
+										if (v96[v98[2]] ~= v96[v98[4]]) then
+											v90 = v90 + 1;
+										else
+											v90 = v98[3];
+										end
+									else
+										local v291 = 0;
+										local v292;
+										local v293;
+										local v294;
+										while true do
+											if (v291 == 1) then
+												v294 = 0;
+												for v482 = v292, v98[776 - (201 + 571)] do
+													local v483 = 0;
+													while true do
+														if (v483 == 0) then
+															v294 = v294 + 1;
+															v96[v482] = v293[v294];
+															break;
+														end
+													end
+												end
+												break;
+											end
+											if (v291 == 0) then
+												v292 = v98[2];
+												v293 = {v96[v292](v21(v96, v292 + 1, v91))};
+												v291 = 1;
+											end
+										end
+									end
+								elseif (v99 == 84) then
+									v96[v98[2]][v98[3]] = v98[4];
+								else
+									local v297 = 0;
+									local v298;
+									local v299;
+									local v300;
+									while true do
+										if (v297 == 1) then
+											v300 = (v98[4] - 1) * 50;
+											for v484 = v298 + 1, v91 do
+												v299[(v300 + v484) - v298] = v96[v484];
+											end
+											break;
+										end
+										if (v297 == 0) then
+											v298 = v98[2];
+											v299 = v96[v298];
+											v297 = 1;
+										end
+									end
+								end
+							elseif (v99 <= 87) then
+								if (v99 == 86) then
+									local v301 = 0;
+									local v302;
+									local v303;
+									local v304;
+									while true do
+										if (v301 == 1) then
+											v304 = {};
+											v303 = v18({}, {[v7("\13\233\137\32\236\8\90", "\34\82\182\224\78\136\109")]=function(v487, v488)
+												local v489 = 0;
+												local v490;
+												while true do
+													if (v489 == 0) then
+														v490 = v304[v488];
+														return v490[1][v490[2]];
+													end
+												end
+											end,[v7("\228\221\140\251\204\235\140\250\222\250", "\158\187\130\226")]=function(v491, v492, v493)
+												local v494 = 0;
+												local v495;
+												while true do
+													if (v494 == 0) then
+														v495 = v304[v492];
+														v495[1][v495[2]] = v493;
+														break;
+													end
+												end
+											end});
+											v301 = 2;
+										end
+										if (v301 == 2) then
+											for v496 = 1, v98[4] do
+												v90 = v90 + (1139 - (116 + 1022));
+												local v497 = v86[v90];
+												if (v497[1] == 114) then
+													v304[v496 - 1] = {v96,v497[3]};
+												else
+													v304[v496 - 1] = {v79,v497[3]};
+												end
+												v95[#v95 + 1] = v304;
+											end
+											v96[v98[2]] = v44(v302, v303, v80);
+											break;
+										end
+										if (v301 == 0) then
+											v302 = v87[v98[3]];
+											v303 = nil;
+											v301 = 1;
+										end
+									end
+								else
+									local v305 = v98[2 + 0];
+									local v306 = {v96[v305](v96[v305 + 1])};
+									local v307 = 0;
+									for v374 = v305, v98[4] do
+										v307 = v307 + 1;
+										v96[v374] = v306[v307];
+									end
+								end
+							elseif (v99 == 88) then
+								local v308 = v98[2];
+								do
+									return v96[v308](v21(v96, v308 + 1, v98[3]));
+								end
+							elseif (v98[2] < v96[v98[4]]) then
+								v90 = v90 + 1;
+							else
+								v90 = v98[3];
+							end
+						elseif (v99 <= 104) then
+							if (v99 <= 96) then
+								if (v99 <= 92) then
+									if (v99 <= 90) then
+										if not v96[v98[2]] then
+											v90 = v90 + 1;
+										else
+											v90 = v98[10 - 7];
+										end
+									elseif (v99 == 91) then
+										v96[v98[2]] = v79[v98[3]];
+									elseif v96[v98[2]] then
+										v90 = v90 + 1;
+									else
+										v90 = v98[3];
+									end
+								elseif (v99 <= 94) then
+									if (v99 > 93) then
+										local v312 = v98[2];
+										v96[v312] = v96[v312](v21(v96, v312 + (3 - 2), v91));
+									else
+										v96[v98[2]][v98[862 - (814 + 45)]] = v98[9 - 5];
+									end
+								elseif (v99 > 95) then
+									v96[v98[1 + 1]] = v96[v98[3]] + v98[4];
+								else
+									v96[v98[2]] = v98[3] + v96[v98[4]];
+								end
+							elseif (v99 <= 100) then
+								if (v99 <= 98) then
+									if (v99 == 97) then
+										if (v98[2] == v96[v98[4]]) then
+											v90 = v90 + 1;
+										else
+											v90 = v98[3];
+										end
+									else
+										local v318 = v98[2];
+										do
+											return v21(v96, v318, v91);
+										end
+									end
+								elseif (v99 == 99) then
+									v96[v98[2]][v96[v98[3]]] = v96[v98[4]];
+								else
+									do
+										return;
+									end
+								end
+							elseif (v99 <= 102) then
+								if (v99 > 101) then
+									local v321 = v98[1 + 1];
+									local v322, v323 = v89(v96[v321](v96[v321 + (886 - (261 + 624))]));
+									v91 = (v323 + v321) - 1;
+									local v324 = 0;
+									for v377 = v321, v91 do
+										v324 = v324 + 1;
+										v96[v377] = v322[v324];
+									end
+								elseif (v96[v98[2]] == v98[4]) then
+									v90 = v90 + (1 - 0);
+								else
+									v90 = v98[3];
+								end
+							elseif (v99 == 103) then
+								v96[v98[2]] = v96[v98[3]][v96[v98[4]]];
+							else
+								local v327 = 0;
+								local v328;
+								local v329;
+								while true do
+									if (v327 == 0) then
+										v328 = v98[2];
+										v329 = v96[v98[3]];
+										v327 = 1;
+									end
+									if (v327 == 1) then
+										v96[v328 + 1] = v329;
+										v96[v328] = v329[v98[4]];
+										break;
+									end
+								end
+							end
+						elseif (v99 <= 112) then
+							if (v99 <= 108) then
+								if (v99 <= 106) then
+									if (v99 > 105) then
+										local v330 = v98[2];
+										v96[v330] = v96[v330](v21(v96, v330 + 1, v98[3]));
+									else
+										for v380 = v98[1082 - (1020 + 60)], v98[3] do
+											v96[v380] = nil;
+										end
+									end
+								elseif (v99 == 107) then
+									v96[v98[2]]();
+								else
+									do
+										return;
+									end
+								end
+							elseif (v99 <= 110) then
+								if (v99 > 109) then
+									local v332 = 0;
+									local v333;
+									while true do
+										if (0 == v332) then
+											v333 = v96[v98[4]];
+											if v333 then
+												v90 = v90 + 1;
+											else
+												local v514 = 0;
+												while true do
+													if (v514 == 0) then
+														v96[v98[2]] = v333;
+														v90 = v98[3];
+														break;
+													end
+												end
+											end
+											break;
+										end
+									end
+								else
+									v96[v98[2]] = v98[3] ~= 0;
+								end
+							elseif (v99 == 111) then
+								if (v98[2] < v96[v98[4]]) then
+									v90 = v98[3];
+								else
+									v90 = v90 + 1;
+								end
+							else
+								local v335 = 0;
+								while true do
+									if (v335 == 0) then
+										v96[v98[2]] = v98[3] ~= 0;
+										v90 = v90 + 1;
+										break;
+									end
+								end
+							end
+						elseif (v99 <= (1539 - (630 + 793))) then
+							if (v99 <= (386 - 272)) then
+								if (v99 > 113) then
+									v96[v98[2]] = v96[v98[3]];
+								else
+									local v338 = 0;
+									local v339;
+									while true do
+										if (v338 == 0) then
+											v339 = v98[9 - 7];
+											v96[v339] = v96[v339](v96[v339 + 1]);
+											break;
+										end
+									end
+								end
+							elseif (v99 > 115) then
+								local v340 = v96[v98[4]];
+								if v340 then
+									v90 = v90 + 1;
+								else
+									local v404 = 0;
+									while true do
+										if (v404 == 0) then
+											v96[v98[2]] = v340;
+											v90 = v98[3];
+											break;
+										end
+									end
+								end
+							else
+								v96[v98[2]] = v96[v98[2 + 1]] + v98[4];
+							end
+						elseif (v99 <= 118) then
+							if (v99 == 117) then
+								v96[v98[2]] = v96[v98[3]][v98[4]];
+							else
+								local v344 = 0;
+								local v345;
+								local v346;
+								local v347;
+								while true do
+									if (v344 == 1) then
+										v347 = (v98[13 - 9] - 1) * 50;
+										for v499 = v345 + 1, v91 do
+											v346[(v347 + v499) - v345] = v96[v499];
+										end
+										break;
+									end
+									if (v344 == 0) then
+										v345 = v98[2];
+										v346 = v96[v345];
+										v344 = 1;
+									end
+								end
+							end
+						elseif (v99 > 119) then
+							do
+								return v96[v98[2]];
+							end
+						else
+							local v348 = v98[2];
+							local v349 = v96[v348 + 2];
+							local v350 = v96[v348] + v349;
+							v96[v348] = v350;
+							if (v349 > 0) then
+								if (v350 <= v96[v348 + (1748 - (760 + 987))]) then
+									local v502 = 0;
+									while true do
+										if (v502 == 0) then
+											v90 = v98[3];
+											v96[v348 + (1916 - (1789 + 124))] = v350;
+											break;
+										end
+									end
+								end
+							elseif (v350 >= v96[v348 + 1]) then
+								v90 = v98[769 - (745 + 21)];
+								v96[v348 + 3] = v350;
+							end
+						end
+						v90 = v90 + 1;
+						break;
+					end
+					if (v108 == 0) then
+						v98 = v86[v90];
+						v99 = v98[1];
+						v108 = 1;
+					end
+				end
+			end
+		end;
+	end
+	return v44(v43(), {}, v32)(...);
 end
-
-local loadingGui = Instance.new("ScreenGui")
-loadingGui.Name = "FTFLoading"
-loadingGui.IgnoreGuiInset = true
-loadingGui.DisplayOrder = 999
-loadingGui.Parent = playerGui
-
-local background = Instance.new("Frame")
-background.Size = UDim2.fromScale(1, 1)
-background.BackgroundColor3 = Color3.new(0, 0, 0)
-background.BackgroundTransparency = 0.5
-background.BorderSizePixel = 0
-background.Parent = loadingGui
-
-local loadingText = Instance.new("TextLabel")
-loadingText.Size = UDim2.new(1, 0, 0, 35)
-loadingText.Position = UDim2.new(0, 0, 0.5, -25)
-loadingText.BackgroundTransparency = 1
-loadingText.Text = "loading... [0/10]"
-loadingText.TextColor3 = Color3.new(1, 1, 1)
-loadingText.TextSize = 18
-loadingText.Font = Enum.Font.Legacy
-loadingText.Parent = background
-
-local creatorText = Instance.new("TextLabel")
-creatorText.Size = UDim2.new(1, 0, 0, 20)
-creatorText.Position = UDim2.new(0, 0, 0.5, 10)
-creatorText.BackgroundTransparency = 1
-creatorText.Text = "by: s scripts git"
-creatorText.TextColor3 = Color3.fromRGB(170, 170, 170)
-creatorText.TextSize = 12
-creatorText.Font = Enum.Font.Legacy
-creatorText.Parent = background
-
-for i = 1, 10 do
-    task.wait(1.5)
-    loadingText.Text = "loading... [" .. i .. "/10]"
-end
-
-loadingGui:Destroy()
-
-local function notify(titleText, message)
-    task.spawn(function()
-        for i = 1, 5 do
-            local success = pcall(function()
-                StarterGui:SetCore("SendNotification", {
-                    Title = titleText,
-                    Text = message,
-                    Duration = 5
-                })
-            end)
-
-            if success then
-                break
-            end
-
-            task.wait(1)
-        end
-    end)
-end
-
-local gui = Instance.new("ScreenGui")
-gui.Name = "FTFChristmas2026"
-gui.ResetOnSpawn = false
-gui.Parent = playerGui
-
-local openButton = Instance.new("TextButton")
-openButton.Size = UDim2.new(0, 90, 0, 35)
-openButton.Position = UDim2.new(0, 15, 0.5, -17)
-openButton.BackgroundColor3 = Color3.fromRGB(35, 145, 75)
-openButton.Text = "open"
-openButton.TextColor3 = Color3.new(1, 1, 1)
-openButton.TextSize = 16
-openButton.Font = Enum.Font.Legacy
-openButton.Visible = false
-openButton.Parent = gui
-
-local frame = Instance.new("Frame")
-frame.Size = UDim2.new(0, 370, 0, 150)
-frame.Position = UDim2.new(0.5, -185, 0.5, -75)
-frame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
-frame.BorderSizePixel = 0
-frame.Active = true
-frame.Draggable = true
-frame.Parent = gui
-
-local title = Instance.new("TextLabel")
-title.Size = UDim2.new(1, -50, 0, 32)
-title.Position = UDim2.new(0, 25, 0, 5)
-title.BackgroundTransparency = 1
-title.Text = "☃️Flee the Facility🍭"
-title.TextColor3 = Color3.new(1, 1, 1)
-title.TextSize = 22
-title.Font = Enum.Font.Legacy
-title.Parent = frame
-
-local closeButton = Instance.new("TextButton")
-closeButton.Size = UDim2.new(0, 45, 0, 25)
-closeButton.Position = UDim2.new(1, -50, 0, 7)
-closeButton.BackgroundColor3 = Color3.fromRGB(160, 45, 45)
-closeButton.Text = "x"
-closeButton.TextColor3 = Color3.new(1, 1, 1)
-closeButton.TextSize = 13
-closeButton.Font = Enum.Font.Legacy
-closeButton.Parent = frame
-
-local teleport = Instance.new("TextButton")
-teleport.Size = UDim2.new(0, 310, 0, 35)
-teleport.Position = UDim2.new(0.5, -155, 0, 42)
-teleport.BackgroundColor3 = Color3.fromRGB(35, 145, 75)
-teleport.Text = "teleport to gifts!"
-teleport.TextColor3 = Color3.new(1, 1, 1)
-teleport.TextSize = 16
-teleport.Font = Enum.Font.Legacy
-teleport.Parent = frame
-
-local totalLabel = Instance.new("TextLabel")
-totalLabel.Size = UDim2.new(1, -20, 0, 25)
-totalLabel.Position = UDim2.new(0, 10, 0, 85)
-totalLabel.BackgroundTransparency = 1
-totalLabel.Text = "Total Gifts: 0"
-totalLabel.TextColor3 = Color3.new(1, 1, 1)
-totalLabel.TextSize = 15
-totalLabel.Font = Enum.Font.Legacy
-totalLabel.TextXAlignment = Enum.TextXAlignment.Left
-totalLabel.Parent = frame
-
-local event = Instance.new("TextLabel")
-event.Size = UDim2.new(1, -8, 0, 25)
-event.Position = UDim2.new(0, 4, 0, 115)
-event.BackgroundTransparency = 1
-event.Text = "event: ☃️Winter Holidays 2026🍭"
-event.TextColor3 = Color3.fromRGB(170, 170, 170)
-event.TextSize = 10
-event.Font = Enum.Font.Legacy
-event.Parent = frame
-
-local collected = {}
-
-local function isGift(object)
-    return object:IsA("Model") and object.Name == "PresentModel"
-end
-
-local function getTarget(gift)
-    if gift.PrimaryPart then
-        return gift.PrimaryPart
-    end
-
-    return gift:FindFirstChildWhichIsA("BasePart", true)
-end
-
-local function getGifts()
-    local gifts = {}
-    local seen = {}
-
-    for _, object in ipairs(workspace:GetDescendants()) do
-        if isGift(object) and not seen[object] then
-            local target = getTarget(object)
-
-            if target and target:IsDescendantOf(workspace) then
-                seen[object] = true
-                table.insert(gifts, object)
-            end
-        end
-    end
-
-    return gifts
-end
-
-local function updateCounter()
-    totalLabel.Text = "total gifts: " .. #getGifts()
-end
-
-local function getNearestGift()
-    local gifts = getGifts()
-    local character = player.Character
-    local root = character and character:FindFirstChild("HumanoidRootPart")
-
-    if not root then
-        return nil
-    end
-
-    local nearestGift = nil
-    local nearestDistance = math.huge
-
-    for _, gift in ipairs(gifts) do
-        if not collected[gift] then
-            local target = getTarget(gift)
-
-            if target and target:IsDescendantOf(workspace) then
-                local distance = (root.Position - target.Position).Magnitude
-
-                if distance < nearestDistance then
-                    nearestDistance = distance
-                    nearestGift = gift
-                end
-            end
-        end
-    end
-
-    return nearestGift
-end
-
-closeButton.MouseButton1Click:Connect(function()
-    frame.Visible = false
-    openButton.Visible = true
-end)
-
-openButton.MouseButton1Click:Connect(function()
-    frame.Visible = true
-    openButton.Visible = false
-end)
-
-teleport.MouseButton1Click:Connect(function()
-    updateCounter()
-
-    local character = player.Character
-    local root = character and character:FindFirstChild("HumanoidRootPart")
-
-    if not root then
-        return
-    end
-
-    local targetGift = getNearestGift()
-
-    if not targetGift then
-        notify("error", ".. .")
-        return
-    end
-
-    local target = getTarget(targetGift)
-
-    if not target then
-        return
-    end
-
-    root.CFrame = target.CFrame + Vector3.new(0, 4, 0)
-    collected[targetGift] = true
-end)
-
-workspace.DescendantAdded:Connect(function(object)
-    if isGift(object) then
-        task.defer(updateCounter)
-    end
-end)
-
-workspace.DescendantRemoving:Connect(function(object)
-    if isGift(object) then
-        task.defer(updateCounter)
-    end
-end)
-
-updateCounter()
-notify("loaded", ".. .")
+return v23("LOL!0D3Q0003063Q00737472696E6703043Q006368617203043Q00627974652Q033Q0073756203053Q0062697433322Q033Q0062697403043Q0062786F7203053Q007461626C6503063Q00636F6E63617403063Q00696E7365727403053Q006D6174636803083Q00746F6E756D62657203053Q007063612Q6C00293Q0012113Q00013Q0020755Q0002001211000100013Q002075000100010003001211000200013Q002075000200020004001211000300053Q0006020003000A000100010004103Q000A0001001211000300063Q0006280003000F00013Q0004103Q000F000100207500040003000700060200040010000100010004103Q0010000100022Q00045Q001211000500083Q002075000500050009001211000600083Q00207500060006000A00065600070001000100062Q00723Q00064Q00728Q00723Q00044Q00723Q00014Q00723Q00024Q00723Q00053Q001211000800013Q00207500080008000B0012110009000C3Q001211000A000D3Q000656000B0002000100052Q00723Q00074Q00723Q00094Q00723Q00084Q00723Q000A4Q00723Q000B4Q0044000C000B4Q0034000C00014Q0062000C6Q006C3Q00013Q00033Q00043Q00026Q00F041028Q00026Q00F03F027Q004002183Q00203100023Q00010020310001000100012Q00443Q00023Q001222000200023Q001222000300033Q000E1E0002000900013Q0004103Q00090001000E3800020016000100010004103Q0016000100203100043Q00040020310005000100040006460004000E000100050004103Q000E00012Q004D0002000200032Q000700063Q00040020090006000600042Q00070007000100050020090007000700040020430003000300042Q0044000100074Q00443Q00063Q0004103Q000500012Q0078000200024Q006C3Q00017Q00023Q00026Q00F03F026Q00704002264Q000D00025Q001222000300014Q002400045Q001222000500013Q0004360003002100012Q001B00076Q0044000800024Q001B000900014Q001B000A00024Q001B000B00034Q001B000C00044Q0044000D6Q0044000E00063Q002060000F000600012Q004C000C000F4Q005E000B3Q00022Q001B000C00034Q001B000D00044Q0044000E00014Q0024000F00014Q0042000F0006000F001001000F0001000F2Q0024001000014Q00420010000600100010010010000100100020600010001000012Q004C000D00104Q002C000C6Q005E000A3Q0002002031000A000A00022Q00210009000A4Q003700073Q00010004770003000500012Q001B000300054Q0044000400024Q0023000300044Q006200036Q006C3Q00017Q00043Q00027Q004003053Q003A25642B3A2Q033Q0025642B026Q00F03F001C3Q0006565Q000100012Q005B8Q001B000100014Q001B000200024Q001B000300024Q000D00046Q001B000500034Q004400066Q0069000700074Q004C000500074Q007600043Q0001002075000400040001001222000500024Q006A000300050002001222000400034Q004C000200044Q005E00013Q000200266500010018000100040004103Q001800012Q004400016Q000D00026Q0023000100024Q006200015Q0004103Q001B00012Q001B000100044Q0034000100014Q006200016Q006C3Q00013Q00013Q008F3Q00023Q00E079A4CA4103043Q0067616D6503073Q00506C6163654964030A3Q004765745365727669636503073Q0024B5D96911ABCB03043Q001074D9B8030A3Q001D3481A60D47DA09358903073Q00A84E40E0D47922030B3Q004C6F63616C506C61796572030C3Q0057616974466F724368696C6403093Q00DEA9FCE1533A20FBAC03073Q00678EC59D98364803063Q0069706169727303103Q00036A637F303757564835244D170C6A7303053Q0058453E253C030A3Q00C8F334745104C0E7C91503073Q00A48EA772383E65028Q00026Q00F03F030E3Q0046696E6446697273744368696C6403073Q0044657374726F7903083Q00496E7374616E63652Q033Q006E657703093Q00DE46D6BD22E362D1B103053Q00478D25A4D803043Q004E616D65030A3Q00DB3FF4CA3EDAF902DCE103063Q00BB9D6BB28651030E3Q0049676E6F7265477569496E7365742Q01030C3Q00446973706C61794F72646572025Q00388F4003063Q00506172656E7403053Q00D83EAB350B03083Q00C69E4CCA586EE2A603043Q0053697A6503053Q005544696D3203093Q0066726F6D5363616C6503103Q004261636B67726F756E64436F6C6F723303063Q00436F6C6F723303163Q004261636B67726F756E645472616E73706172656E6379026Q00E03F030F3Q00426F7264657253697A65506978656C03093Q00F70A9AE3E6C20D87FB03053Q00AAA36FE297025Q0080414003083Q00506F736974696F6E026Q0039C003043Q005465787403113Q001D3FB33C47392E5F7EFC7875676640608F03073Q00497150D2582E57030A3Q0054657874436F6C6F723303083Q005465787453697A65026Q00324003043Q00466F6E7403043Q00456E756D03063Q004C656761637903093Q00B529D506CB802EC81E03053Q0087E14CAD72026Q003440026Q00244003113Q0018F4E2F0BFFDB419FFB1A0B8AEE71DE4AC03073Q00C77A8DD8D0CCDD03073Q0066726F6D524742025Q00406540026Q00284003043Q007461736B03043Q0077616974026Q00F83F030C3Q00A1D211F471F8AA935EBE38CD03063Q0096CDBD70901803043Q006AD5EF7103083Q007045E4DF2C64E87103093Q009E7BAB8536A35FAC8903053Q0053CD18D9E003103Q00C0F1EB1EEED7C42EF2C8CC2EB4959F6B03043Q005D86A5AD030C3Q0052657365744F6E537061776E0100030A3Q008AF7D9D618DBA66AB1FC03083Q001EDE92A1A25AAED2025Q00805640026Q002E40026Q0031C0025Q00206240025Q00C0524003043Q00EA5E750403043Q006A852E10026Q00304003073Q0056697369626C6503053Q007E3272F15F03063Q00203840139C3A025Q00207740025Q00C06240025Q002067C0025Q00C052C003063Q0041637469766503093Q004472612Q6761626C6503093Q006ECDFD4276F3825FC403073Q00E03AA885363A92026Q0049C0026Q002Q40026Q003940026Q001440031B3Q00E29883EFB88F466C2Q652074686520466163696C697479F09F8DAD026Q003640030A3Q006D2Q53E9572Q931F565803083Q006B39362B9D15E6E7025Q00804640026Q001C40026Q00644003013Q0078026Q002A40030A3Q00EF8E09E19BC9DBCF841F03073Q00AFBBEB7195D9BC025Q00607340025Q006063C0026Q00454003123Q0028AA8D49F3766A28EF9543A37E713ABB920D03073Q00185CCFE12C831903093Q007FD6A058377C49D6B403063Q001D2BB3D82C7B026Q0034C0025Q00405540030E3Q0089D6344DB1990745BBCD3316FD8903043Q002CDDB940030E3Q005465787458416C69676E6D656E7403043Q004C65667403093Q0035E2504B5F00E54D5303053Q00136187283F026Q0020C0026Q001040025Q00C05C4003253Q006576656E743A20E29883EFB88F57696E74657220486F6C69646179732032303236F09F8DAD03113Q004D6F75736542752Q746F6E31436C69636B03073Q00436F2Q6E65637403093Q00776F726B7370616365030F3Q0044657363656E64616E74412Q64656403123Q0044657363656E64616E7452656D6F76696E6703063Q0074882F137D8303043Q007718E74E03043Q00CC63E50403073Q0071E24DC52ABC20015F022Q0006283Q005D02013Q0004103Q005D0201001222000100013Q001211000200023Q00207500020002000300064600020008000100010004103Q000800012Q006C3Q00013Q001211000200023Q0020680002000200042Q001B00045Q001222000500053Q001222000600064Q004C000400064Q005E00023Q0002001211000300023Q0020680003000300042Q001B00055Q001222000600073Q001222000700084Q004C000500074Q005E00033Q000200207500040002000900206800050004000A2Q001B00075Q0012220008000B3Q0012220009000C4Q004C000700094Q005E00053Q00020012110006000D4Q000D000700014Q001B00085Q0012220009000E3Q001222000A000F4Q006A0008000A00022Q001B00095Q001222000A00103Q001222000B00114Q004C0009000B4Q007600073Q00012Q00570006000200080004103Q00410001001222000B00124Q0069000C000D3Q002665000C003B000100130004103Q003B0001000E610012002E0001000C0004103Q002E0001002068000E000500142Q00440010000A4Q006A000E001000022Q0044000D000E3Q000628000D004100013Q0004103Q00410001002068000E000D00152Q002A000E000200010004103Q004100010004103Q002E00010004103Q00410001000E610012002C0001000C0004103Q002C0001001222000C00124Q0069000D000D3Q001222000C00133Q0004103Q002C00010006180006002A000100020004103Q002A0001001211000600163Q0020750006000600172Q001B00075Q001222000800183Q001222000900194Q004C000700094Q005E00063Q00022Q001B00075Q0012220008001B3Q0012220009001C4Q006A00070009000200100E0006001A00070030540006001D001E0030540006001F002000100E000600210005001211000700163Q0020750007000700172Q001B00085Q001222000900223Q001222000A00234Q004C0008000A4Q005E00073Q0002001211000800253Q002075000800080026001222000900133Q001222000A00134Q006A0008000A000200100E000700240008001211000800283Q002075000800080017001222000900123Q001222000A00123Q001222000B00124Q006A0008000B000200100E00070027000800305400070029002A0030540007002B001200100E000700210006001211000800163Q0020750008000800172Q001B00095Q001222000A002C3Q001222000B002D4Q004C0009000B4Q005E00083Q0002001211000900253Q002075000900090017001222000A00133Q001222000B00123Q001222000C00123Q001222000D002E4Q006A0009000D000200100E000800240009001211000900253Q002075000900090017001222000A00123Q001222000B00123Q001222000C002A3Q001222000D00304Q006A0009000D000200100E0008002F00090030540008002900132Q001B00095Q001222000A00323Q001222000B00334Q006A0009000B000200100E000800310009001211000900283Q002075000900090017001222000A00133Q001222000B00133Q001222000C00134Q006A0009000C000200100E000800340009003054000800350036001211000900383Q00207500090009003700207500090009003900100E00080037000900100E000800210007001211000900163Q0020750009000900172Q001B000A5Q001222000B003A3Q001222000C003B4Q004C000A000C4Q005E00093Q0002001211000A00253Q002075000A000A0017001222000B00133Q001222000C00123Q001222000D00123Q001222000E003C4Q006A000A000E000200100E00090024000A001211000A00253Q002075000A000A0017001222000B00123Q001222000C00123Q001222000D002A3Q001222000E003D4Q006A000A000E000200100E0009002F000A0030540009002900132Q001B000A5Q001222000B003E3Q001222000C003F4Q006A000A000C000200100E00090031000A001211000A00283Q002075000A000A0040001222000B00413Q001222000C00413Q001222000D00414Q006A000A000D000200100E00090034000A003054000900350042001211000A00383Q002075000A000A0037002075000A000A003900100E00090037000A00100E000900210007001222000A00133Q001222000B003D3Q001222000C00133Q000436000A00DC0001001222000E00124Q0069000F000F3Q000E61001200C30001000E0004103Q00C30001001222000F00123Q002665000F00C6000100120004103Q00C60001001211001000433Q002075001000100044001222001100454Q002A0010000200012Q001B00105Q001222001100463Q001222001200474Q006A0010001200022Q00440011000D4Q001B00125Q001222001300483Q001222001400494Q006A0012001400022Q000A00100010001200100E0008003100100004103Q00DB00010004103Q00C600010004103Q00DB00010004103Q00C30001000477000A00C10001002068000A000600152Q002A000A00020001000656000A3Q000100022Q00723Q00034Q005B7Q001211000B00163Q002075000B000B00172Q001B000C5Q001222000D004A3Q001222000E004B4Q004C000C000E4Q005E000B3Q00022Q001B000C5Q001222000D004C3Q001222000E004D4Q006A000C000E000200100E000B001A000C003054000B004E004F00100E000B00210005001211000C00163Q002075000C000C00172Q001B000D5Q001222000E00503Q001222000F00514Q004C000D000F4Q005E000C3Q0002001211000D00253Q002075000D000D0017001222000E00123Q001222000F00523Q001222001000123Q0012220011002E4Q006A000D0011000200100E000C0024000D001211000D00253Q002075000D000D0017001222000E00123Q001222000F00533Q0012220010002A3Q001222001100544Q006A000D0011000200100E000C002F000D001211000D00283Q002075000D000D0040001222000E002E3Q001222000F00553Q001222001000564Q006A000D0010000200100E000C0027000D2Q001B000D5Q001222000E00573Q001222000F00584Q006A000D000F000200100E000C0031000D001211000D00283Q002075000D000D0017001222000E00133Q001222000F00133Q001222001000134Q006A000D0010000200100E000C0034000D003054000C00350059001211000D00383Q002075000D000D0037002075000D000D003900100E000C0037000D003054000C005A004F00100E000C0021000B001211000D00163Q002075000D000D00172Q001B000E5Q001222000F005B3Q0012220010005C4Q004C000E00104Q005E000D3Q0002001211000E00253Q002075000E000E0017001222000F00123Q0012220010005D3Q001222001100123Q0012220012005E4Q006A000E0012000200100E000D0024000E001211000E00253Q002075000E000E0017001222000F002A3Q0012220010005F3Q0012220011002A3Q001222001200604Q006A000E0012000200100E000D002F000E001211000E00283Q002075000E000E0040001222000F003C3Q0012220010003C3Q0012220011003C4Q006A000E0011000200100E000D0027000E003054000D002B0012003054000D0061001E003054000D0062001E00100E000D0021000B001211000E00163Q002075000E000E00172Q001B000F5Q001222001000633Q001222001100644Q004C000F00114Q005E000E3Q0002001211000F00253Q002075000F000F0017001222001000133Q001222001100653Q001222001200123Q001222001300664Q006A000F0013000200100E000E0024000F001211000F00253Q002075000F000F0017001222001000123Q001222001100673Q001222001200123Q001222001300684Q006A000F0013000200100E000E002F000F003054000E00290013003054000E00310069001211000F00283Q002075000F000F0017001222001000133Q001222001100133Q001222001200134Q006A000F0012000200100E000E0034000F003054000E0035006A001211000F00383Q002075000F000F0037002075000F000F003900100E000E0037000F00100E000E0021000D001211000F00163Q002075000F000F00172Q001B00105Q0012220011006B3Q0012220012006C4Q004C001000124Q005E000F3Q0002001211001000253Q002075001000100017001222001100123Q0012220012006D3Q001222001300123Q001222001400674Q006A00100014000200100E000F00240010001211001000253Q002075001000100017001222001100133Q001222001200653Q001222001300123Q0012220014006E4Q006A00100014000200100E000F002F0010001211001000283Q0020750010001000400012220011006F3Q0012220012006D3Q0012220013006D4Q006A00100013000200100E000F00270010003054000F00310070001211001000283Q002075001000100017001222001100133Q001222001200133Q001222001300134Q006A00100013000200100E000F00340010003054000F00350071001211001000383Q00207500100010003700207500100010003900100E000F0037001000100E000F0021000D001211001000163Q0020750010001000172Q001B00115Q001222001200723Q001222001300734Q004C001100134Q005E00103Q0002001211001100253Q002075001100110017001222001200123Q001222001300743Q001222001400123Q0012220015002E4Q006A00110015000200100E001000240011001211001100253Q0020750011001100170012220012002A3Q001222001300753Q001222001400123Q001222001500764Q006A00110015000200100E0010002F0011001211001100283Q0020750011001100400012220012002E3Q001222001300553Q001222001400564Q006A00110014000200100E0010002700112Q001B00115Q001222001200773Q001222001300784Q006A00110013000200100E001000310011001211001100283Q002075001100110017001222001200133Q001222001300133Q001222001400134Q006A00110014000200100E001000340011003054001000350059001211001100383Q00207500110011003700207500110011003900100E00100037001100100E00100021000D001211001100163Q0020750011001100172Q001B00125Q001222001300793Q0012220014007A4Q004C001200144Q005E00113Q0002001211001200253Q002075001200120017001222001300133Q0012220014007B3Q001222001500123Q001222001600674Q006A00120016000200100E001100240012001211001200253Q002075001200120017001222001300123Q0012220014003D3Q001222001500123Q0012220016007C4Q006A00120016000200100E0011002F00120030540011002900132Q001B00125Q0012220013007D3Q0012220014007E4Q006A00120014000200100E001100310012001211001200283Q002075001200120017001222001300133Q001222001400133Q001222001500134Q006A00120015000200100E001100340012003054001100350053001211001200383Q00207500120012003700207500120012003900100E001100370012001211001200383Q00207500120012007F00207500120012008000100E0011007F001200100E00110021000D001211001200163Q0020750012001200172Q001B00135Q001222001400813Q001222001500824Q004C001300154Q005E00123Q0002001211001300253Q002075001300130017001222001400133Q001222001500833Q001222001600123Q001222001700674Q006A00130017000200100E001200240013001211001300253Q002075001300130017001222001400123Q001222001500843Q001222001600123Q001222001700854Q006A00130017000200100E0012002F0013003054001200290013003054001200310086001211001300283Q002075001300130040001222001400413Q001222001500413Q001222001600414Q006A00130016000200100E00120034001300305400120035003D001211001300383Q00207500130013003700207500130013003900100E00120037001300100E00120021000D2Q000D00135Q00065600140001000100012Q005B7Q00065600150002000100012Q005B7Q00065600160003000100022Q00723Q00144Q00723Q00153Q00065600170004000100032Q00723Q00114Q005B8Q00723Q00163Q00065600180005000100052Q00723Q00164Q00723Q00044Q005B8Q00723Q00134Q00723Q00153Q0020750019000F0087002068001900190088000656001B0006000100022Q00723Q000D4Q00723Q000C4Q00470019001B00010020750019000C0087002068001900190088000656001B0007000100022Q00723Q000D4Q00723Q000C4Q00470019001B0001002075001900100087002068001900190088000656001B0008000100072Q00723Q00184Q00723Q000A4Q005B8Q00723Q00134Q00723Q00174Q00723Q00044Q00723Q00154Q00470019001B0001001211001900893Q00207500190019008A002068001900190088000656001B0009000100022Q00723Q00144Q00723Q00174Q00470019001B0001001211001900893Q00207500190019008B002068001900190088000656001B000A000100022Q00723Q00144Q00723Q00174Q00470019001B00012Q0044001900174Q00200019000100012Q00440019000A4Q001B001A5Q001222001B008C3Q001222001C008D4Q006A001A001C00022Q001B001B5Q001222001C008E3Q001222001D008F4Q004C001B001D4Q003700193Q00012Q002E00015Q0004103Q005E020100207500013Q00132Q006C3Q00013Q000B3Q00023Q0003043Q007461736B03053Q00737061776E02093Q001211000200013Q00207500020002000200065600033Q000100042Q005B8Q005B3Q00014Q00728Q00723Q00014Q002A0002000200012Q006C3Q00013Q00013Q00053Q00026Q00F03F026Q00144003053Q007063612Q6C03043Q007461736B03043Q007761697400143Q0012223Q00013Q001222000100023Q001222000200013Q0004363Q00130001001211000400033Q00065600053Q000100042Q005B8Q005B3Q00014Q005B3Q00024Q005B3Q00034Q00710004000200020006280004000E00013Q0004103Q000E00010004103Q00130001001211000500043Q002075000500050005001222000600014Q002A0005000200010004773Q000400012Q006C3Q00013Q00013Q000A3Q0003073Q00536574436F726503103Q00E71A09D7987392DD190ED0B7688FDB1103073Q00E6B47F67B3D61C03053Q00B80C4B4AE103073Q0080EC653F26842103043Q0098AC095003073Q00AFCCC97124D68B03083Q0063D927DD104EC33B03053Q006427AC55BC026Q001440001A4Q001B7Q0020685Q00012Q001B000200013Q001222000300023Q001222000400034Q006A0002000400022Q000D00033Q00032Q001B000400013Q001222000500043Q001222000600054Q006A0004000600022Q001B000500024Q00400003000400052Q001B000400013Q001222000500063Q001222000600074Q006A0004000600022Q001B000500034Q00400003000400052Q001B000400013Q001222000500083Q001222000600094Q006A00040006000200200B00030004000A2Q00473Q000300012Q006C3Q00017Q00063Q002Q033Q0049734103053Q008353373E2303063Q0051CE3C535B4F03043Q004E616D65030C3Q007EB9D5612ACD598941AFD57E03083Q00C42ECBB0124FA32D01133Q00206800013Q00012Q001B00035Q001222000400023Q001222000500034Q004C000300054Q005E00013Q00020006280001001100013Q0004103Q0011000100207500013Q00042Q001B00025Q001222000300053Q001222000400064Q006A00020004000200064600010010000100020004103Q001000012Q005000016Q006D000100014Q0078000100024Q006C3Q00017Q00053Q00028Q00030B3Q005072696D6172795061727403163Q0046696E6446697273744368696C64576869636849734103083Q009A236D1B14FAFDAC03073Q008FD8421E7E449B01163Q001222000100013Q000E6100010001000100010004103Q00010001001222000200013Q00266500020004000100010004103Q0004000100207500033Q00020006280003000B00013Q0004103Q000B000100207500033Q00022Q0078000300023Q00206800033Q00032Q001B00055Q001222000600043Q001222000700054Q006A0005000700022Q006D000600014Q0023000300064Q006200035Q0004103Q000400010004103Q000100012Q006C3Q00017Q00093Q00028Q00026Q00F03F03063Q0069706169727303093Q00776F726B7370616365030E3Q0047657444657363656E64616E7473030E3Q00497344657363656E64616E744F662Q0103053Q007461626C6503063Q00696E7365727400553Q0012223Q00014Q0069000100033Q0026653Q0007000100010004103Q00070001001222000100014Q0069000200023Q0012223Q00023Q0026653Q0002000100020004103Q000200012Q0069000300033Q001222000400013Q0026650004000B000100010004103Q000B000100266500010040000100020004103Q00400001001222000500013Q00266500050010000100010004103Q00100001001211000600033Q001211000700043Q0020680007000700052Q0021000700084Q000800063Q00080004103Q003C00012Q001B000B6Q0044000C000A4Q0071000B00020002000628000B003C00013Q0004103Q003C00012Q0048000B0003000A000602000B003C000100010004103Q003C0001001222000B00014Q0069000C000C3Q002665000B0022000100010004103Q002200012Q001B000D00014Q0044000E000A4Q0071000D000200022Q0044000C000D3Q000628000C003C00013Q0004103Q003C0001002068000D000C0006001211000F00044Q006A000D000F0002000628000D003C00013Q0004103Q003C0001001222000D00013Q002665000D0030000100010004103Q0030000100200B0003000A0007001211000E00083Q002075000E000E00092Q0044000F00024Q00440010000A4Q0047000E001000010004103Q003C00010004103Q003000010004103Q003C00010004103Q0022000100061800060018000100020004103Q001800012Q0078000200023Q0004103Q00100001000E610001000A000100010004103Q000A0001001222000500013Q0026650005004A000100010004103Q004A00012Q000D00066Q0044000200064Q000D00066Q0044000300063Q001222000500023Q00266500050043000100020004103Q00430001001222000100023Q0004103Q000A00010004103Q004300010004103Q000A00010004103Q000B00010004103Q000A00010004103Q005400010004103Q000200012Q006C3Q00017Q00033Q0003043Q0054657874030D3Q00BEC719CAC9E3D0E8ACDC1E918503083Q0081CAA86DABA5C3B7000B4Q001B8Q001B000100013Q001222000200023Q001222000300034Q006A0001000300022Q001B000200024Q00330002000100022Q0024000200024Q000A00010001000200100E3Q000100012Q006C3Q00017Q000C3Q0003093Q00436861726163746572030E3Q0046696E6446697273744368696C6403103Q000A4D3AD9D01BEF266A38D7CA24E7304C03073Q0086423857B8BE7403043Q006D61746803043Q006875676503063Q00697061697273028Q00030E3Q00497344657363656E64616E744F6603093Q00776F726B737061636503083Q00506F736974696F6E03093Q004D61676E697475646500434Q001B8Q00333Q000100022Q001B000100013Q00207500010001000100066E0002000C000100010004103Q000C00010020680002000100022Q001B000400023Q001222000500033Q001222000600044Q004C000400064Q005E00023Q000200060200020010000100010004103Q001000012Q0069000300034Q0078000300024Q0069000300033Q001211000400053Q002075000400040006001211000500074Q004400066Q00570005000200070004103Q003F00012Q001B000A00034Q0048000A000A0009000602000A003F000100010004103Q003F0001001222000A00084Q0069000B000B3Q002665000A001D000100080004103Q001D00012Q001B000C00044Q0044000D00094Q0071000C000200022Q0044000B000C3Q000628000B003F00013Q0004103Q003F0001002068000C000B0009001211000E000A4Q006A000C000E0002000628000C003F00013Q0004103Q003F0001001222000C00084Q0069000D000D3Q002665000C002C000100080004103Q002C0001002075000E0002000B002075000F000B000B2Q0007000E000E000F002075000D000E000C00062B000D003F000100040004103Q003F0001001222000E00083Q002665000E0035000100080004103Q003500012Q00440004000D4Q0044000300093Q0004103Q003F00010004103Q003500010004103Q003F00010004103Q002C00010004103Q003F00010004103Q001D000100061800050017000100020004103Q001700012Q0078000300024Q006C3Q00017Q00043Q00028Q0003073Q0056697369626C6501002Q0100103Q0012223Q00014Q0069000100013Q0026653Q0002000100010004103Q00020001001222000100013Q00266500010005000100010004103Q000500012Q001B00025Q0030540002000200032Q001B000200013Q0030540002000200040004103Q000F00010004103Q000500010004103Q000F00010004103Q000200012Q006C3Q00017Q00043Q00028Q0003073Q0056697369626C653Q012Q000A3Q0012223Q00013Q0026653Q0001000100010004103Q000100012Q001B00015Q0030540001000200032Q001B000100013Q0030540001000200040004103Q000900010004103Q000100012Q006C3Q00017Q00113Q00028Q00026Q00F03F027Q004003053Q0039231BB40B03083Q00555C5169DB798B4103043Q00B3FD100B03063Q00BF9DD330251C026Q000840026Q00104003063Q00434672616D6503073Q00566563746F72332Q033Q006E65772Q0103093Q00436861726163746572030E3Q0046696E6446697273744368696C6403103Q00F70AF91D34D016F02E35D00BC41D28CB03053Q005ABF7F947C00753Q0012223Q00014Q0069000100053Q000E610002000600013Q0004103Q000600012Q0069000300043Q0012223Q00033Q000E610001000B00013Q0004103Q000B0001001222000100014Q0069000200023Q0012223Q00023Q0026653Q0002000100030004103Q000200012Q0069000500053Q000E6100030033000100010004103Q00330001001222000600013Q000E610001002E000100060004103Q002E00012Q001B00076Q00330007000100022Q0044000400073Q0006020004002D000100010004103Q002D0001001222000700014Q0069000800083Q000E610001001A000100070004103Q001A0001001222000800013Q0026650008001D000100010004103Q001D00012Q001B000900014Q001B000A00023Q001222000B00043Q001222000C00054Q006A000A000C00022Q001B000B00023Q001222000C00063Q001222000D00074Q004C000B000D4Q003700093Q00012Q006C3Q00013Q0004103Q001D00010004103Q002D00010004103Q001A0001001222000600023Q000E6100020011000100060004103Q00110001001222000100083Q0004103Q003300010004103Q00110001000E6100090041000100010004103Q0041000100207500060005000A0012110007000B3Q00207500070007000C001222000800013Q001222000900093Q001222000A00014Q006A0007000A00022Q004D00060006000700100E0003000A00062Q001B000600033Q00200B00060004000D0004103Q0074000100266500010050000100010004103Q00500001001222000600013Q0026650006004B000100010004103Q004B00012Q001B000700044Q00200007000100012Q001B000700053Q00207500020007000E001222000600023Q00266500060044000100020004103Q00440001001222000100023Q0004103Q005000010004103Q004400010026650001005F000100020004103Q005F000100066E0003005B000100020004103Q005B000100206800060002000F2Q001B000800023Q001222000900103Q001222000A00114Q004C0008000A4Q005E00063Q00022Q0044000300063Q0006020003005E000100010004103Q005E00012Q006C3Q00013Q001222000100033Q0026650001000E000100080004103Q000E0001001222000600013Q00266500060066000100020004103Q00660001001222000100093Q0004103Q000E000100266500060062000100010004103Q006200012Q001B000700064Q0044000800044Q00710007000200022Q0044000500073Q0006020005006F000100010004103Q006F00012Q006C3Q00013Q001222000600023Q0004103Q006200010004103Q000E00010004103Q007400010004103Q000200012Q006C3Q00017Q00023Q0003043Q007461736B03053Q006465666572010A4Q001B00016Q004400026Q00710001000200020006280001000900013Q0004103Q00090001001211000100013Q0020750001000100022Q001B000200014Q002A0001000200012Q006C3Q00017Q00023Q0003043Q007461736B03053Q006465666572010A4Q001B00016Q004400026Q00710001000200020006280001000900013Q0004103Q00090001001211000100013Q0020750001000100022Q001B000200014Q002A0001000200012Q006C3Q00017Q00", v17(), ...);

@@ -1,0 +1,273 @@
+
+local TARGET_GAME_ID = 893973440
+
+if game.PlaceId ~= TARGET_GAME_ID then
+    return
+end
+
+local Players = game:GetService("Players")
+local StarterGui = game:GetService("StarterGui")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+for _, name in ipairs({"FTFChristmas2026", "FTFLoading"}) do
+    local old = playerGui:FindFirstChild(name)
+    if old then
+        old:Destroy()
+    end
+end
+
+local loadingGui = Instance.new("ScreenGui")
+loadingGui.Name = "FTFLoading"
+loadingGui.IgnoreGuiInset = true
+loadingGui.DisplayOrder = 999
+loadingGui.Parent = playerGui
+
+local background = Instance.new("Frame")
+background.Size = UDim2.fromScale(1, 1)
+background.BackgroundColor3 = Color3.new(0, 0, 0)
+background.BackgroundTransparency = 0.5
+background.BorderSizePixel = 0
+background.Parent = loadingGui
+
+local loadingText = Instance.new("TextLabel")
+loadingText.Size = UDim2.new(1, 0, 0, 35)
+loadingText.Position = UDim2.new(0, 0, 0.5, -25)
+loadingText.BackgroundTransparency = 1
+loadingText.Text = "loading... [0/10]"
+loadingText.TextColor3 = Color3.new(1, 1, 1)
+loadingText.TextSize = 18
+loadingText.Font = Enum.Font.Legacy
+loadingText.Parent = background
+
+local creatorText = Instance.new("TextLabel")
+creatorText.Size = UDim2.new(1, 0, 0, 20)
+creatorText.Position = UDim2.new(0, 0, 0.5, 10)
+creatorText.BackgroundTransparency = 1
+creatorText.Text = "by: s scripts git"
+creatorText.TextColor3 = Color3.fromRGB(170, 170, 170)
+creatorText.TextSize = 12
+creatorText.Font = Enum.Font.Legacy
+creatorText.Parent = background
+
+for i = 1, 10 do
+    task.wait(1.5)
+    loadingText.Text = "loading... [" .. i .. "/10]"
+end
+
+loadingGui:Destroy()
+
+local function notify(titleText, message)
+    task.spawn(function()
+        for i = 1, 5 do
+            local success = pcall(function()
+                StarterGui:SetCore("SendNotification", {
+                    Title = titleText,
+                    Text = message,
+                    Duration = 5
+                })
+            end)
+
+            if success then
+                break
+            end
+
+            task.wait(1)
+        end
+    end)
+end
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "FTFChristmas2026"
+gui.ResetOnSpawn = false
+gui.Parent = playerGui
+
+local openButton = Instance.new("TextButton")
+openButton.Size = UDim2.new(0, 90, 0, 35)
+openButton.Position = UDim2.new(0, 15, 0.5, -17)
+openButton.BackgroundColor3 = Color3.fromRGB(35, 145, 75)
+openButton.Text = "open"
+openButton.TextColor3 = Color3.new(1, 1, 1)
+openButton.TextSize = 16
+openButton.Font = Enum.Font.Legacy
+openButton.Visible = false
+openButton.Parent = gui
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 370, 0, 150)
+frame.Position = UDim2.new(0.5, -185, 0.5, -75)
+frame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+frame.BorderSizePixel = 0
+frame.Active = true
+frame.Draggable = true
+frame.Parent = gui
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -50, 0, 32)
+title.Position = UDim2.new(0, 25, 0, 5)
+title.BackgroundTransparency = 1
+title.Text = "☃️Flee the Facility🍭"
+title.TextColor3 = Color3.new(1, 1, 1)
+title.TextSize = 22
+title.Font = Enum.Font.Legacy
+title.Parent = frame
+
+local closeButton = Instance.new("TextButton")
+closeButton.Size = UDim2.new(0, 45, 0, 25)
+closeButton.Position = UDim2.new(1, -50, 0, 7)
+closeButton.BackgroundColor3 = Color3.fromRGB(160, 45, 45)
+closeButton.Text = "x"
+closeButton.TextColor3 = Color3.new(1, 1, 1)
+closeButton.TextSize = 13
+closeButton.Font = Enum.Font.Legacy
+closeButton.Parent = frame
+
+local teleport = Instance.new("TextButton")
+teleport.Size = UDim2.new(0, 310, 0, 35)
+teleport.Position = UDim2.new(0.5, -155, 0, 42)
+teleport.BackgroundColor3 = Color3.fromRGB(35, 145, 75)
+teleport.Text = "teleport to gifts!"
+teleport.TextColor3 = Color3.new(1, 1, 1)
+teleport.TextSize = 16
+teleport.Font = Enum.Font.Legacy
+teleport.Parent = frame
+
+local totalLabel = Instance.new("TextLabel")
+totalLabel.Size = UDim2.new(1, -20, 0, 25)
+totalLabel.Position = UDim2.new(0, 10, 0, 85)
+totalLabel.BackgroundTransparency = 1
+totalLabel.Text = "Total Gifts: 0"
+totalLabel.TextColor3 = Color3.new(1, 1, 1)
+totalLabel.TextSize = 15
+totalLabel.Font = Enum.Font.Legacy
+totalLabel.TextXAlignment = Enum.TextXAlignment.Left
+totalLabel.Parent = frame
+
+local event = Instance.new("TextLabel")
+event.Size = UDim2.new(1, -8, 0, 25)
+event.Position = UDim2.new(0, 4, 0, 115)
+event.BackgroundTransparency = 1
+event.Text = "event: ☃️Winter Holidays 2026🍭"
+event.TextColor3 = Color3.fromRGB(170, 170, 170)
+event.TextSize = 10
+event.Font = Enum.Font.Legacy
+event.Parent = frame
+
+local collected = {}
+
+local function isGift(object)
+    return object:IsA("Model") and object.Name == "PresentModel"
+end
+
+local function getTarget(gift)
+    if gift.PrimaryPart then
+        return gift.PrimaryPart
+    end
+
+    return gift:FindFirstChildWhichIsA("BasePart", true)
+end
+
+local function getGifts()
+    local gifts = {}
+    local seen = {}
+
+    for _, object in ipairs(workspace:GetDescendants()) do
+        if isGift(object) and not seen[object] then
+            local target = getTarget(object)
+
+            if target and target:IsDescendantOf(workspace) then
+                seen[object] = true
+                table.insert(gifts, object)
+            end
+        end
+    end
+
+    return gifts
+end
+
+local function updateCounter()
+    totalLabel.Text = "total gifts: " .. #getGifts()
+end
+
+local function getNearestGift()
+    local gifts = getGifts()
+    local character = player.Character
+    local root = character and character:FindFirstChild("HumanoidRootPart")
+
+    if not root then
+        return nil
+    end
+
+    local nearestGift = nil
+    local nearestDistance = math.huge
+
+    for _, gift in ipairs(gifts) do
+        if not collected[gift] then
+            local target = getTarget(gift)
+
+            if target and target:IsDescendantOf(workspace) then
+                local distance = (root.Position - target.Position).Magnitude
+
+                if distance < nearestDistance then
+                    nearestDistance = distance
+                    nearestGift = gift
+                end
+            end
+        end
+    end
+
+    return nearestGift
+end
+
+closeButton.MouseButton1Click:Connect(function()
+    frame.Visible = false
+    openButton.Visible = true
+end)
+
+openButton.MouseButton1Click:Connect(function()
+    frame.Visible = true
+    openButton.Visible = false
+end)
+
+teleport.MouseButton1Click:Connect(function()
+    updateCounter()
+
+    local character = player.Character
+    local root = character and character:FindFirstChild("HumanoidRootPart")
+
+    if not root then
+        return
+    end
+
+    local targetGift = getNearestGift()
+
+    if not targetGift then
+        notify("error", ".. .")
+        return
+    end
+
+    local target = getTarget(targetGift)
+
+    if not target then
+        return
+    end
+
+    root.CFrame = target.CFrame + Vector3.new(0, 4, 0)
+    collected[targetGift] = true
+end)
+
+workspace.DescendantAdded:Connect(function(object)
+    if isGift(object) then
+        task.defer(updateCounter)
+    end
+end)
+
+workspace.DescendantRemoving:Connect(function(object)
+    if isGift(object) then
+        task.defer(updateCounter)
+    end
+end)
+
+updateCounter()
+notify("loaded", ".. .")
